@@ -1,0 +1,11 @@
+node_modules/
+temp/
+uploads/
+dist/
+client/dist/
+.env
+.DS_Store
+*.log
+_bmad/
+_bmad-output/
+.claude/
