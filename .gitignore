@@ -1,11 +1,28 @@
+# Dependencies
 node_modules/
-temp/
-uploads/
+
+# Build outputs
 dist/
 client/dist/
-.env
-.DS_Store
+
+# Temp/runtime files
+temp/
+uploads/
 *.log
+
+# Environment
+.env
+.env.local
+.env.production
+
+# OS
+.DS_Store
+
+# IDE
+.vscode/
+.idea/
+
+# BMAD
 _bmad/
 _bmad-output/
 .claude/

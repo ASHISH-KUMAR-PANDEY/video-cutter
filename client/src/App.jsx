@@ -4,6 +4,7 @@ import TimeInput from './components/TimeInput';
 import VideoPreview from './components/VideoPreview';
 import ClipButton from './components/ClipButton';
 import FramingPanel from './components/FramingPanel';
+import CMSContentPicker from './components/cms/CMSContentPicker';
 
 const defaultFramingOptions = {
   aspectRatio: 'original',
@@ -13,10 +14,13 @@ const defaultFramingOptions = {
   captionFontSize: 32,
   captionColor: '#ffffff',
   captionFont: 'sans-serif',
-  topCaptionY: 'auto',
-  bottomCaptionY: 'auto',
+  topCaptionX: '50',
+  topCaptionY: '10',
+  bottomCaptionX: '50',
+  bottomCaptionY: '90',
   includeLogo: false,
-  logoPosition: 'top-right',
+  logoX: 85,
+  logoY: 15,
   logoScale: 0.15
 };
 
@@ -33,6 +37,9 @@ export default function App() {
   // Framing state
   const [showFraming, setShowFraming] = useState(false);
   const [framingOptions, setFramingOptions] = useState(defaultFramingOptions);
+
+  // CMS picker state
+  const [showCMSPicker, setShowCMSPicker] = useState(false);
 
   // Cleanup blob URL on unmount or when creating new one
   useEffect(() => {
@@ -163,8 +170,34 @@ export default function App() {
     <div className="container">
       <h1>Video Clip Cutter</h1>
 
+      {showCMSPicker && (
+        <div className="cms-picker-modal">
+          <div className="cms-picker-backdrop" onClick={() => setShowCMSPicker(false)} />
+          <div className="cms-picker-content">
+            <CMSContentPicker
+              onSelectUrl={(url) => {
+                setVideoUrl(url);
+                setShowCMSPicker(false);
+              }}
+              onCancel={() => setShowCMSPicker(false)}
+            />
+          </div>
+        </div>
+      )}
+
       {!showFraming ? (
         <>
+          <div className="video-source-toggle">
+            <button
+              type="button"
+              className="cms-picker-button"
+              onClick={() => setShowCMSPicker(true)}
+            >
+              Pick from CMS
+            </button>
+            <span className="or-divider">or enter URL manually</span>
+          </div>
+
           <VideoInput value={videoUrl} onChange={setVideoUrl} />
 
           <VideoPreview url={videoUrl} />
@@ -205,6 +238,7 @@ export default function App() {
           <FramingPanel
             options={framingOptions}
             onChange={setFramingOptions}
+            videoUrl={videoUrl}
           />
 
           {error && <div className="error">{error}</div>}

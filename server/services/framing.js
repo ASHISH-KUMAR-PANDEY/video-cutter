@@ -19,54 +19,39 @@ function ensureTempDir() {
 function calculatePaddedDimensions(inputWidth, inputHeight, targetAspect) {
   const inputAspect = inputWidth / inputHeight;
 
-  let outputWidth, outputHeight, padX, padY, scaledWidth, scaledHeight;
+  let outputWidth, outputHeight, padX, padY;
+  // Video stays at original size, canvas extends to achieve target ratio
+  const scaledWidth = inputWidth;
+  const scaledHeight = inputHeight;
 
   if (targetAspect === '1:1') {
-    // Square output
+    // Square output - use the larger dimension
     const size = Math.max(inputWidth, inputHeight);
     outputWidth = size;
     outputHeight = size;
-
-    if (inputAspect > 1) {
-      // Wider than tall - fit to width, pad top/bottom
-      scaledWidth = size;
-      scaledHeight = Math.round(size / inputAspect);
-    } else {
-      // Taller than wide - fit to height, pad left/right
-      scaledHeight = size;
-      scaledWidth = Math.round(size * inputAspect);
-    }
   } else if (targetAspect === '16:9') {
     const targetRatio = 16 / 9;
 
     if (inputAspect > targetRatio) {
-      // Input is wider - fit to width
+      // Input is wider than 16:9 - extend height
       outputWidth = inputWidth;
       outputHeight = Math.round(inputWidth / targetRatio);
-      scaledWidth = inputWidth;
-      scaledHeight = inputHeight;
     } else {
-      // Input is taller - fit to height
+      // Input is taller than 16:9 - extend width
       outputHeight = inputHeight;
       outputWidth = Math.round(inputHeight * targetRatio);
-      scaledWidth = inputWidth;
-      scaledHeight = inputHeight;
     }
   } else if (targetAspect === '9:16') {
     const targetRatio = 9 / 16;
 
     if (inputAspect > targetRatio) {
-      // Input is wider - fit to height
-      outputHeight = inputHeight;
-      outputWidth = Math.round(inputHeight * targetRatio);
-      scaledHeight = inputHeight;
-      scaledWidth = Math.round(inputHeight * targetRatio * inputAspect / inputAspect);
-    } else {
-      // Input is taller - fit to width
+      // Input is wider than 9:16 - extend height significantly
       outputWidth = inputWidth;
       outputHeight = Math.round(inputWidth / targetRatio);
-      scaledWidth = inputWidth;
-      scaledHeight = inputHeight;
+    } else {
+      // Input is taller than 9:16 - extend width
+      outputHeight = inputHeight;
+      outputWidth = Math.round(inputHeight * targetRatio);
     }
   }
 
@@ -89,9 +74,12 @@ function buildFilterComplex(options) {
     captionFontSize = 24,
     captionColor = 'white',
     captionFont = 'sans-serif',
-    topCaptionY = 'auto',
-    bottomCaptionY = 'auto',
-    logoPosition = 'top-right',
+    topCaptionX = '50',
+    topCaptionY = '10',
+    bottomCaptionX = '50',
+    bottomCaptionY = '90',
+    logoX = 85,
+    logoY = 15,
     logoScale = 0.15,
     inputWidth,
     inputHeight
@@ -113,6 +101,14 @@ function buildFilterComplex(options) {
   let dims = null;
   if (aspectRatio && aspectRatio !== 'original') {
     dims = calculatePaddedDimensions(inputWidth, inputHeight, aspectRatio);
+    console.log('=== FRAMING DEBUG ===');
+    console.log('Input:', inputWidth, 'x', inputHeight);
+    console.log('Aspect ratio:', aspectRatio);
+    console.log('Output:', dims.outputWidth, 'x', dims.outputHeight);
+    console.log('Padding:', dims.padX, dims.padY);
+    console.log('Caption positions - Top:', topCaptionX, topCaptionY, 'Bottom:', bottomCaptionX, bottomCaptionY);
+    console.log('Logo position:', logoX, logoY);
+    console.log('=====================');
   }
 
   // 1. Scale and pad for aspect ratio
@@ -151,19 +147,17 @@ function buildFilterComplex(options) {
   // 2. Top caption
   if (topCaption && topCaption.trim()) {
     const escapedText = topCaption.replace(/'/g, "\\'").replace(/:/g, "\\:");
-    let yPos;
 
-    if (topCaptionY === 'auto') {
-      // Default: center in top padding area
-      yPos = dims ? Math.max(10, Math.round(dims.padY / 2)) : 20;
-    } else {
-      // Custom Y position as percentage of video height
-      const yPercent = parseInt(topCaptionY, 10) || 10;
-      yPos = `(h*${yPercent}/100)`;
-    }
+    // X position as percentage (centered on text)
+    const xPercent = parseInt(topCaptionX, 10) || 50;
+    const xPos = `(w*${xPercent}/100-text_w/2)`;
+
+    // Y position as percentage
+    const yPercent = parseInt(topCaptionY, 10) || 10;
+    const yPos = `(h*${yPercent}/100-text_h/2)`;
 
     filters.push(
-      `[${currentOutput}]drawtext=text='${escapedText}':fontsize=${captionFontSize}:fontcolor=0x${textColor}:x=(w-text_w)/2:y=${yPos}:shadowcolor=black:shadowx=2:shadowy=2[top${filterIndex}]`
+      `[${currentOutput}]drawtext=text='${escapedText}':fontsize=${captionFontSize}:fontcolor=0x${textColor}:x=${xPos}:y=${yPos}:shadowcolor=black:shadowx=2:shadowy=2[top${filterIndex}]`
     );
     currentOutput = `top${filterIndex}`;
     filterIndex++;
@@ -172,22 +166,17 @@ function buildFilterComplex(options) {
   // 3. Bottom caption
   if (bottomCaption && bottomCaption.trim()) {
     const escapedText = bottomCaption.replace(/'/g, "\\'").replace(/:/g, "\\:");
-    let yPos;
 
-    if (bottomCaptionY === 'auto') {
-      // Default: center in bottom padding area
-      const outputHeight = dims ? dims.outputHeight : inputHeight;
-      const padY = dims ? dims.padY : 0;
-      const videoBottom = outputHeight - padY;
-      yPos = Math.round(videoBottom + padY / 2);
-    } else {
-      // Custom Y position as percentage of video height
-      const yPercent = parseInt(bottomCaptionY, 10) || 90;
-      yPos = `(h*${yPercent}/100)`;
-    }
+    // X position as percentage (centered on text)
+    const xPercent = parseInt(bottomCaptionX, 10) || 50;
+    const xPos = `(w*${xPercent}/100-text_w/2)`;
+
+    // Y position as percentage
+    const yPercent = parseInt(bottomCaptionY, 10) || 90;
+    const yPos = `(h*${yPercent}/100-text_h/2)`;
 
     filters.push(
-      `[${currentOutput}]drawtext=text='${escapedText}':fontsize=${captionFontSize}:fontcolor=0x${textColor}:x=(w-text_w)/2:y=${yPos}:shadowcolor=black:shadowx=2:shadowy=2[bottom${filterIndex}]`
+      `[${currentOutput}]drawtext=text='${escapedText}':fontsize=${captionFontSize}:fontcolor=0x${textColor}:x=${xPos}:y=${yPos}:shadowcolor=black:shadowx=2:shadowy=2[bottom${filterIndex}]`
     );
     currentOutput = `bottom${filterIndex}`;
     filterIndex++;
@@ -196,34 +185,13 @@ function buildFilterComplex(options) {
   // 4. Logo overlay
   if (hasLogo) {
     const outputWidth = dims ? dims.outputWidth : inputWidth;
-    const outputHeight = dims ? dims.outputHeight : inputHeight;
     const logoW = Math.round(outputWidth * logoScale);
 
-    // Position calculations
-    let overlayX, overlayY;
-    const margin = 20;
-
-    switch (logoPosition) {
-      case 'top-left':
-        overlayX = margin;
-        overlayY = margin + (dims ? dims.padY : 0);
-        break;
-      case 'top-right':
-        overlayX = `W-w-${margin}`;
-        overlayY = margin + (dims ? dims.padY : 0);
-        break;
-      case 'bottom-left':
-        overlayX = margin;
-        overlayY = `H-h-${margin + (dims ? dims.padY : 0)}`;
-        break;
-      case 'bottom-right':
-        overlayX = `W-w-${margin}`;
-        overlayY = `H-h-${margin + (dims ? dims.padY : 0)}`;
-        break;
-      default:
-        overlayX = `W-w-${margin}`;
-        overlayY = margin + (dims ? dims.padY : 0);
-    }
+    // Position calculations from percentage X/Y (centered on logo)
+    const logoXPercent = parseInt(logoX, 10) || 85;
+    const logoYPercent = parseInt(logoY, 10) || 15;
+    const overlayX = `(W*${logoXPercent}/100-w/2)`;
+    const overlayY = `(H*${logoYPercent}/100-h/2)`;
 
     filters.push(
       `[1:v]scale=${logoW}:-1[logo${filterIndex}]`

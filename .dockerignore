@@ -1,0 +1,27 @@
+# Dependencies
+node_modules/
+client/node_modules/
+
+# Build outputs (we build in Docker)
+client/dist/
+
+# Development files
+.git/
+.gitignore
+*.md
+.env*
+.DS_Store
+
+# Temp files
+temp/
+uploads/
+*.log
+
+# IDE
+.vscode/
+.idea/
+
+# BMAD files
+_bmad/
+_bmad-output/
+.claude/

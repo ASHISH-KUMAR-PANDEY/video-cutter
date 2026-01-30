@@ -453,6 +453,41 @@ h4 {
   color: white;
 }
 
+/* Video Frame Preview */
+.video-frame-preview {
+  margin-bottom: 20px;
+}
+
+.preview-container {
+  border: 2px solid #ddd;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.preview-draggable {
+  transition: background-color 0.2s;
+}
+
+.preview-draggable:hover {
+  background-color: rgba(52, 152, 219, 0.2) !important;
+}
+
+.preview-draggable.dragging {
+  z-index: 100;
+}
+
+.preview-instructions {
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(0, 0, 0, 0.6);
+  color: white;
+  padding: 4px 12px;
+  border-radius: 4px;
+  font-size: 11px;
+  pointer-events: none;
+}
+
 /* Font Selector */
 .font-select {
   width: 100%;
@@ -534,4 +569,590 @@ h4 {
   .caption-options {
     grid-template-columns: 1fr;
   }
+}
+
+/* CMS Picker Styles */
+.video-source-toggle {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.cms-picker-button {
+  padding: 12px 24px;
+  background: #9b59b6;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.cms-picker-button:hover {
+  background: #8e44ad;
+}
+
+.or-divider {
+  color: #888;
+  font-size: 14px;
+}
+
+/* CMS Modal */
+.cms-picker-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cms-picker-backdrop {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+}
+
+.cms-picker-content {
+  position: relative;
+  background: white;
+  border-radius: 8px;
+  max-width: 600px;
+  width: 90%;
+  max-height: 80vh;
+  overflow-y: auto;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+}
+
+/* CMS Picker Component */
+.cms-picker {
+  padding: 20px;
+}
+
+.cms-picker-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid #eee;
+}
+
+.cms-picker-header h3 {
+  margin: 0;
+  border: none;
+  padding: 0;
+}
+
+.cms-user-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  color: #666;
+}
+
+.logout-button {
+  padding: 4px 10px;
+  background: #e74c3c;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.logout-button:hover {
+  background: #c0392b;
+}
+
+.cms-picker-loading {
+  text-align: center;
+  padding: 40px;
+  color: #666;
+}
+
+/* CMS Steps Indicator */
+.cms-steps {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.cms-step {
+  flex: 1;
+  padding: 8px 12px;
+  background: #f0f0f0;
+  border-radius: 4px;
+  font-size: 12px;
+  text-align: center;
+  color: #888;
+}
+
+.cms-step.active {
+  background: #3498db;
+  color: white;
+}
+
+.cms-step.completed {
+  background: #27ae60;
+  color: white;
+}
+
+/* CMS Error */
+.cms-error {
+  background: #fef3f3;
+  border: 1px solid #f5c6cb;
+  color: #721c24;
+  padding: 10px 15px;
+  border-radius: 4px;
+  margin-bottom: 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.cms-error button {
+  background: none;
+  border: none;
+  font-size: 18px;
+  cursor: pointer;
+  color: #721c24;
+}
+
+/* Dialect Selector */
+.dialect-selector > label {
+  display: block;
+  margin-bottom: 15px;
+  font-weight: 500;
+  color: #555;
+}
+
+.dialect-options {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.dialect-option {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px 15px;
+  border: 2px solid #ddd;
+  border-radius: 8px;
+  background: white;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.dialect-option:hover {
+  border-color: #9b59b6;
+}
+
+.dialect-option.active {
+  border-color: #9b59b6;
+  background: #f5eef8;
+}
+
+.dialect-name {
+  font-weight: 500;
+  margin-bottom: 4px;
+}
+
+.dialect-abbr {
+  font-size: 11px;
+  color: #888;
+  text-transform: uppercase;
+}
+
+/* Content Type Selector */
+.content-type-selector > label {
+  display: block;
+  margin-bottom: 15px;
+  font-weight: 500;
+  color: #555;
+}
+
+.content-type-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+.content-type-option {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 30px 20px;
+  border: 2px solid #ddd;
+  border-radius: 8px;
+  background: white;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.content-type-option:hover {
+  border-color: #3498db;
+}
+
+.content-type-option.active {
+  border-color: #3498db;
+  background: #ebf5fb;
+}
+
+.content-type-icon {
+  font-size: 36px;
+  margin-bottom: 10px;
+}
+
+.content-type-label {
+  font-weight: 500;
+}
+
+/* Content Search */
+.content-search {
+  margin-top: 15px;
+}
+
+.search-input-wrapper {
+  position: relative;
+  margin-bottom: 15px;
+}
+
+.search-input {
+  width: 100%;
+  padding: 12px 40px 12px 12px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 14px;
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: #3498db;
+}
+
+.search-spinner {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 16px;
+  height: 16px;
+  border: 2px solid #ddd;
+  border-top-color: #3498db;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+.search-error {
+  background: #fef3f3;
+  color: #721c24;
+  padding: 10px;
+  border-radius: 4px;
+  margin-bottom: 15px;
+  font-size: 13px;
+}
+
+.content-results {
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.no-results {
+  text-align: center;
+  padding: 30px;
+  color: #888;
+}
+
+.content-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px;
+  border: 1px solid #eee;
+  border-radius: 4px;
+  margin-bottom: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.content-item:hover {
+  background: #f8f9fa;
+  border-color: #3498db;
+}
+
+.content-thumbnail {
+  width: 60px;
+  height: 40px;
+  border-radius: 4px;
+  overflow: hidden;
+  background: #eee;
+  flex-shrink: 0;
+}
+
+.content-thumbnail img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.thumbnail-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+}
+
+.content-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.content-title {
+  font-weight: 500;
+  font-size: 14px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.content-meta {
+  font-size: 12px;
+  color: #888;
+}
+
+.content-format {
+  display: inline-block;
+  padding: 2px 6px;
+  background: #eee;
+  border-radius: 3px;
+  font-size: 10px;
+  text-transform: uppercase;
+  margin-left: 8px;
+}
+
+.load-more-button {
+  width: 100%;
+  padding: 10px;
+  background: #f8f9fa;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 13px;
+  color: #555;
+}
+
+.load-more-button:hover:not(:disabled) {
+  background: #eee;
+}
+
+.load-more-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+/* Episode Picker */
+.episode-picker {
+  margin-top: 15px;
+}
+
+.episode-picker-header {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 15px;
+}
+
+.episode-picker-header h4 {
+  margin: 0;
+}
+
+.episode-picker-loading,
+.episode-picker-error,
+.episode-picker-empty {
+  text-align: center;
+  padding: 30px;
+  color: #666;
+}
+
+.back-link {
+  display: block;
+  margin-top: 10px;
+  color: #3498db;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+/* Season Tabs */
+.season-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 15px;
+  flex-wrap: wrap;
+}
+
+.season-tab {
+  padding: 8px 16px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  background: white;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.season-tab:hover {
+  border-color: #3498db;
+}
+
+.season-tab.active {
+  background: #3498db;
+  color: white;
+  border-color: #3498db;
+}
+
+/* Episodes List */
+.episodes-list {
+  max-height: 250px;
+  overflow-y: auto;
+}
+
+.episode-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid #eee;
+  border-radius: 4px;
+  margin-bottom: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.episode-item:hover:not(.disabled) {
+  background: #f8f9fa;
+  border-color: #3498db;
+}
+
+.episode-item.disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.episode-number {
+  width: 30px;
+  height: 30px;
+  background: #3498db;
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 13px;
+  flex-shrink: 0;
+}
+
+.episode-info {
+  flex: 1;
+}
+
+.episode-title {
+  font-weight: 500;
+  font-size: 14px;
+}
+
+.episode-status {
+  font-size: 11px;
+  color: #e74c3c;
+}
+
+.episode-select-icon {
+  color: #3498db;
+  font-size: 18px;
+}
+
+/* CMS Login */
+.cms-login h4 {
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.login-error {
+  background: #fef3f3;
+  color: #721c24;
+  padding: 10px;
+  border-radius: 4px;
+  margin-bottom: 15px;
+  font-size: 13px;
+  text-align: center;
+}
+
+.login-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.login-actions button {
+  flex: 1;
+  padding: 12px;
+  border-radius: 4px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.cancel-button {
+  background: #f0f0f0;
+  border: 1px solid #ddd;
+  color: #555;
+}
+
+.cancel-button:hover {
+  background: #e0e0e0;
+}
+
+.login-button {
+  background: #3498db;
+  border: none;
+  color: white;
+}
+
+.login-button:hover:not(:disabled) {
+  background: #2980b9;
+}
+
+.login-button:disabled {
+  background: #bdc3c7;
+  cursor: not-allowed;
+}
+
+/* CMS Picker Footer */
+.cms-picker-footer {
+  margin-top: 20px;
+  padding-top: 15px;
+  border-top: 1px solid #eee;
+  text-align: right;
+}
+
+.cms-picker-footer .cancel-button {
+  padding: 10px 20px;
+}
+
+/* Back button in steps */
+.cms-step-content .back-button {
+  margin-bottom: 15px;
 }

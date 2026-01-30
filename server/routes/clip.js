@@ -71,7 +71,15 @@ router.post('/', async (req, res) => {
         bottomCaption: framing.bottomCaption || '',
         captionFontSize: framing.captionFontSize || 32,
         captionColor: framing.captionColor || 'white',
-        logoPosition: framing.logoPosition || 'top-right',
+        captionFont: framing.captionFont || 'sans-serif',
+        // Caption positions
+        topCaptionX: framing.topCaptionX || '50',
+        topCaptionY: framing.topCaptionY || '10',
+        bottomCaptionX: framing.bottomCaptionX || '50',
+        bottomCaptionY: framing.bottomCaptionY || '90',
+        // Logo positions
+        logoX: framing.logoX || 85,
+        logoY: framing.logoY || 15,
         logoScale: framing.logoScale || 0.15
       });
 

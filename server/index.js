@@ -1,10 +1,12 @@
 import express from 'express';
 import cors from 'cors';
+import cookieParser from 'cookie-parser';
 import path from 'path';
 import fs from 'fs';
 import { execSync } from 'child_process';
 import clipRoutes from './routes/clip.js';
 import logoRoutes from './routes/logo.js';
+import cmsRoutes from './routes/cms.js';
 
 const app = express();
 const PORT = process.env.PORT || 3001;
@@ -38,12 +40,17 @@ function startupChecks() {
 startupChecks();
 
 // Middleware
-app.use(cors());
+app.use(cors({
+  origin: true,
+  credentials: true
+}));
+app.use(cookieParser());
 app.use(express.json());
 
 // API Routes
 app.use('/api/clip', clipRoutes);
 app.use('/api/logo', logoRoutes);
+app.use('/api/cms', cmsRoutes);
 
 // Health check
 app.get('/api/health', (req, res) => {
@@ -52,7 +59,13 @@ app.get('/api/health', (req, res) => {
 
 // Serve static files in production
 if (process.env.NODE_ENV === 'production') {
-  const clientDist = path.join(process.cwd(), 'client', 'dist');
+  // In Docker, client dist is copied to /app/public
+  // In local prod build, it's at ../client/dist
+  const clientDist = fs.existsSync(path.join(process.cwd(), 'public'))
+    ? path.join(process.cwd(), 'public')
+    : path.join(process.cwd(), '..', 'client', 'dist');
+
+  console.log('Serving static files from:', clientDist);
   app.use(express.static(clientDist));
 
   app.get('*', (req, res) => {
